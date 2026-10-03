@@ -44,8 +44,8 @@ export interface IncomingCallEvent {
 export interface CallStatusEvent {
   providerCallId: string;
   status: "ringing" | "answered" | "completed" | "failed" | "no_answer" | "busy";
-  durationSeconds?: number;
-  recordingUrl?: string;
+  durationSeconds?: number | undefined;
+  recordingUrl?: string | undefined;
   raw: unknown;
 }
 
