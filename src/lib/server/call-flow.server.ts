@@ -7,6 +7,7 @@ import { buildSystemPrompt } from "./prompt";
 import { getAiService } from "./services/ai.server";
 import { detectLanguage, getSpeechToTextService } from "./services/speech-to-text.server";
 import { getTelephonyService } from "./services/telephony.server";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import {
   ProviderNotConfiguredError,
   type CallAction,
@@ -57,7 +58,7 @@ export async function loadRoutingConfig() {
 export async function currentRouting(at?: Date) {
   const { settings, hours, holidays } = await loadRoutingConfig();
   return decideRouting({
-    at,
+    ...(at ? { at } : {}),
     workingHours: hours,
     holidays,
     aiEnabled: settings?.enabled ?? false,
@@ -68,7 +69,7 @@ async function touchPhoneNumber(to: string, field: "last_webhook_at" | "last_cal
   const sb = await db();
   await sb
     .from("phone_numbers")
-    .update({ [field]: new Date().toISOString(), webhook_status: "receiving", last_error: null })
+    .update(field === "last_call_at" ? { last_call_at: new Date().toISOString(), webhook_status: "receiving", last_error: null } : { last_webhook_at: new Date().toISOString(), webhook_status: "receiving", last_error: null })
     .eq("phone_number", to);
 }
 
@@ -295,7 +296,7 @@ export async function handleCallTurn(request: Request): Promise<Response> {
       }
     }
 
-    const callUpdate: Record<string, unknown> = { language: ai.language };
+    const callUpdate: TablesUpdate<"calls"> & Record<string, unknown> = { language: ai.language };
     if (ai.summary) callUpdate["summary"] = ai.summary;
     if (ai.outcome) callUpdate["outcome"] = ai.outcome;
     if (merged.name) callUpdate["caller_name"] = merged.name;
@@ -316,7 +317,7 @@ export async function handleCallTurn(request: Request): Promise<Response> {
       else await sb.from("follow_ups").insert(fu);
       callUpdate["follow_up_required"] = true;
     }
-    await sb.from("calls").update(callUpdate).eq("id", call.id);
+    await sb.from("calls").update(callUpdate as TablesUpdate<"calls">).eq("id", call.id);
 
     const actions: CallAction[] = [];
     if (ai.humanRequested && settings.human_transfer_enabled && settings.human_transfer_number) {
@@ -365,7 +366,7 @@ export async function handleCallStatus(request: Request): Promise<Response> {
   if (!call) return Response.json({ error: "Unknown call" }, { status: 404 });
 
   const { settings } = await loadRoutingConfig();
-  const update: Record<string, unknown> = {};
+  const update: TablesUpdate<"calls"> & Record<string, unknown> = {};
   const terminal = ["completed", "failed", "no_answer", "busy"].includes(event.status);
   update["status"] = event.status === "answered" ? "in_progress" : event.status;
   if (terminal) {
@@ -378,7 +379,7 @@ export async function handleCallStatus(request: Request): Promise<Response> {
     if (event.status === "no_answer" || event.status === "busy") update["status"] = "missed";
   }
   if (event.recordingUrl && settings?.recording_enabled) update["recording_url"] = event.recordingUrl;
-  await sb.from("calls").update(update).eq("id", call.id);
+  await sb.from("calls").update(update as TablesUpdate<"calls">).eq("id", call.id);
   return Response.json({ ok: true });
 }
 
