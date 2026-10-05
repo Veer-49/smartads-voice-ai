@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiSettingsRouteImport } from './routes/ai-settings'
+import { Route as BusinessKnowledgeRouteImport } from './routes/business-knowledge'
+import { Route as CallsRouteImport } from './routes/calls'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LeadsRouteImport } from './routes/leads'
+import { Route as WorkingHoursRouteImport } from './routes/working-hours'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiSettingsRoute = AiSettingsRouteImport.update({
+  id: '/ai-settings',
+  path: '/ai-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessKnowledgeRoute = BusinessKnowledgeRouteImport.update({
+  id: '/business-knowledge',
+  path: '/business-knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallsRoute = CallsRouteImport.update({
+  id: '/calls',
+  path: '/calls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadsRoute = LeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkingHoursRoute = WorkingHoursRouteImport.update({
+  id: '/working-hours',
+  path: '/working-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ai-settings': typeof AiSettingsRoute
+  '/business-knowledge': typeof BusinessKnowledgeRoute
+  '/calls': typeof CallsRoute
+  '/dashboard': typeof DashboardRoute
+  '/leads': typeof LeadsRoute
+  '/working-hours': typeof WorkingHoursRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ai-settings': typeof AiSettingsRoute
+  '/business-knowledge': typeof BusinessKnowledgeRoute
+  '/calls': typeof CallsRoute
+  '/dashboard': typeof DashboardRoute
+  '/leads': typeof LeadsRoute
+  '/working-hours': typeof WorkingHoursRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ai-settings': typeof AiSettingsRoute
+  '/business-knowledge': typeof BusinessKnowledgeRoute
+  '/calls': typeof CallsRoute
+  '/dashboard': typeof DashboardRoute
+  '/leads': typeof LeadsRoute
+  '/working-hours': typeof WorkingHoursRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/ai-settings'
+    | '/business-knowledge'
+    | '/calls'
+    | '/dashboard'
+    | '/leads'
+    | '/working-hours'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/ai-settings'
+    | '/business-knowledge'
+    | '/calls'
+    | '/dashboard'
+    | '/leads'
+    | '/working-hours'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/ai-settings'
+    | '/business-knowledge'
+    | '/calls'
+    | '/dashboard'
+    | '/leads'
+    | '/working-hours'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AiSettingsRoute: typeof AiSettingsRoute
+  BusinessKnowledgeRoute: typeof BusinessKnowledgeRoute
+  CallsRoute: typeof CallsRoute
+  DashboardRoute: typeof DashboardRoute
+  LeadsRoute: typeof LeadsRoute
+  WorkingHoursRoute: typeof WorkingHoursRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-settings': {
+      id: '/ai-settings'
+      path: '/ai-settings'
+      fullPath: '/ai-settings'
+      preLoaderRoute: typeof AiSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-knowledge': {
+      id: '/business-knowledge'
+      path: '/business-knowledge'
+      fullPath: '/business-knowledge'
+      preLoaderRoute: typeof BusinessKnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calls': {
+      id: '/calls'
+      path: '/calls'
+      fullPath: '/calls'
+      preLoaderRoute: typeof CallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leads': {
+      id: '/leads'
+      path: '/leads'
+      fullPath: '/leads'
+      preLoaderRoute: typeof LeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/working-hours': {
+      id: '/working-hours'
+      path: '/working-hours'
+      fullPath: '/working-hours'
+      preLoaderRoute: typeof WorkingHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AiSettingsRoute: AiSettingsRoute,
+  BusinessKnowledgeRoute: BusinessKnowledgeRoute,
+  CallsRoute: CallsRoute,
+  DashboardRoute: DashboardRoute,
+  LeadsRoute: LeadsRoute,
+  WorkingHoursRoute: WorkingHoursRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
