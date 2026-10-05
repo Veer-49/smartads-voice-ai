@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +20,7 @@ function Dashboard() {
   const { data: stats, isLoading } = useQuery({
     queryKey: ["dashboard-stats"],
     queryFn: async () => {
-      const response = await fetch("/api/dashboard-stats");
+      const response = await apiFetch("/api/dashboard-stats");
       if (!response.ok) throw new Error("Failed to fetch stats");
       return response.json();
     },

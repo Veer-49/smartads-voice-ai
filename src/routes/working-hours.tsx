@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -38,7 +39,7 @@ function WorkingHours() {
   const { data: hours, isLoading: hoursLoading } = useQuery({
     queryKey: ["working-hours"],
     queryFn: async () => {
-      const response = await fetch("/api/working-hours");
+      const response = await apiFetch("/api/working-hours");
       if (!response.ok) throw new Error("Failed to fetch working hours");
       return response.json();
     },
@@ -47,7 +48,7 @@ function WorkingHours() {
   const { data: holidays, isLoading: holidaysLoading } = useQuery({
     queryKey: ["holidays"],
     queryFn: async () => {
-      const response = await fetch("/api/holidays/");
+      const response = await apiFetch("/api/holidays");
       if (!response.ok) throw new Error("Failed to fetch holidays");
       return response.json();
     },
@@ -55,7 +56,7 @@ function WorkingHours() {
 
   const updateHoursMutation = useMutation({
     mutationFn: async (data: any[]) => {
-      const response = await fetch("/api/working-hours", {
+      const response = await apiFetch("/api/working-hours", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -74,7 +75,7 @@ function WorkingHours() {
 
   const addHolidayMutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await fetch("/api/holidays/", {
+      const response = await apiFetch("/api/holidays", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -95,7 +96,7 @@ function WorkingHours() {
 
   const deleteHolidayMutation = useMutation({
     mutationFn: async (id: string) => {
-      const response = await fetch(`/api/holidays/${id}`, {
+      const response = await apiFetch(`/api/holidays/${id}`, {
         method: "DELETE",
       });
       if (!response.ok) throw new Error("Failed to delete holiday");

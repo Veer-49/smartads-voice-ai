@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -39,7 +40,7 @@ function Calls() {
         ...(routing && { routing }),
         ...(language && { language }),
       });
-      const response = await fetch(`/api/calls?${params}`);
+      const response = await apiFetch(`/api/calls?${params}`);
       if (!response.ok) throw new Error("Failed to fetch calls");
       return response.json();
     },
@@ -49,7 +50,7 @@ function Calls() {
     queryKey: ["call-details", selectedCall?.id],
     queryFn: async () => {
       if (!selectedCall) return null;
-      const response = await fetch(`/api/calls/${selectedCall.id}`);
+      const response = await apiFetch(`/api/calls/${selectedCall.id}`);
       if (!response.ok) throw new Error("Failed to fetch call details");
       return response.json();
     },

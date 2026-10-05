@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AdminLayout } from "@/components/admin-layout";
@@ -22,7 +23,7 @@ function BusinessKnowledge() {
   const { data: knowledge, isLoading } = useQuery({
     queryKey: ["business-knowledge"],
     queryFn: async () => {
-      const response = await fetch("/api/business-knowledge");
+      const response = await apiFetch("/api/business-knowledge");
       if (!response.ok) throw new Error("Failed to fetch business knowledge");
       return response.json();
     },
@@ -30,7 +31,7 @@ function BusinessKnowledge() {
 
   const updateKnowledgeMutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await fetch("/api/business-knowledge", {
+      const response = await apiFetch("/api/business-knowledge", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

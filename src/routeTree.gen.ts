@@ -12,11 +12,31 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiSettingsRouteImport } from './routes/ai-settings'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BusinessKnowledgeRouteImport } from './routes/business-knowledge'
 import { Route as CallsRouteImport } from './routes/calls'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LeadsRouteImport } from './routes/leads'
 import { Route as WorkingHoursRouteImport } from './routes/working-hours'
+import { Route as ApiAiSettingsRouteImport } from './routes/api/ai-settings'
+import { Route as ApiBusinessKnowledgeRouteImport } from './routes/api/business-knowledge'
+import { Route as ApiCallsRouteImport } from './routes/api/calls'
+import { Route as ApiDashboardStatsRouteImport } from './routes/api/dashboard-stats'
+import { Route as ApiFollowUpsRouteImport } from './routes/api/follow-ups'
+import { Route as ApiHolidaysRouteImport } from './routes/api/holidays'
+import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as ApiPhoneNumbersRouteImport } from './routes/api/phone-numbers'
+import { Route as ApiProviderStatusRouteImport } from './routes/api/provider-status'
+import { Route as ApiWorkingHoursRouteImport } from './routes/api/working-hours'
+import { Route as ApiCallsIdRouteImport } from './routes/api/calls.$id'
+import { Route as ApiFollowUpsIdRouteImport } from './routes/api/follow-ups.$id'
+import { Route as ApiHolidaysIdRouteImport } from './routes/api/holidays.$id'
+import { Route as ApiLeadsIdRouteImport } from './routes/api/leads.$id'
+import { Route as ApiPhoneNumbersIdTestRouteImport } from './routes/api/phone-numbers.$id.test'
+import { Route as ApiPublicCallsIncomingRouteImport } from './routes/api/public/calls/incoming'
+import { Route as ApiPublicCallsStatusRouteImport } from './routes/api/public/calls/status'
+import { Route as ApiPublicCallsTranscriptRouteImport } from './routes/api/public/calls/transcript'
+import { Route as ApiPublicCallsTurnRouteImport } from './routes/api/public/calls/turn'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,6 +51,11 @@ const AdminRoute = AdminRouteImport.update({
 const AiSettingsRoute = AiSettingsRouteImport.update({
   id: '/ai-settings',
   path: '/ai-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessKnowledgeRoute = BusinessKnowledgeRouteImport.update({
@@ -58,37 +83,193 @@ const WorkingHoursRoute = WorkingHoursRouteImport.update({
   path: '/working-hours',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAiSettingsRoute = ApiAiSettingsRouteImport.update({
+  id: '/api/ai-settings',
+  path: '/api/ai-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBusinessKnowledgeRoute = ApiBusinessKnowledgeRouteImport.update({
+  id: '/api/business-knowledge',
+  path: '/api/business-knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCallsRoute = ApiCallsRouteImport.update({
+  id: '/api/calls',
+  path: '/api/calls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDashboardStatsRoute = ApiDashboardStatsRouteImport.update({
+  id: '/api/dashboard-stats',
+  path: '/api/dashboard-stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFollowUpsRoute = ApiFollowUpsRouteImport.update({
+  id: '/api/follow-ups',
+  path: '/api/follow-ups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHolidaysRoute = ApiHolidaysRouteImport.update({
+  id: '/api/holidays',
+  path: '/api/holidays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLeadsRoute = ApiLeadsRouteImport.update({
+  id: '/api/leads',
+  path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPhoneNumbersRoute = ApiPhoneNumbersRouteImport.update({
+  id: '/api/phone-numbers',
+  path: '/api/phone-numbers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProviderStatusRoute = ApiProviderStatusRouteImport.update({
+  id: '/api/provider-status',
+  path: '/api/provider-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWorkingHoursRoute = ApiWorkingHoursRouteImport.update({
+  id: '/api/working-hours',
+  path: '/api/working-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCallsIdRoute = ApiCallsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiCallsRoute,
+} as any)
+const ApiFollowUpsIdRoute = ApiFollowUpsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiFollowUpsRoute,
+} as any)
+const ApiHolidaysIdRoute = ApiHolidaysIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiHolidaysRoute,
+} as any)
+const ApiLeadsIdRoute = ApiLeadsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiLeadsRoute,
+} as any)
+const ApiPhoneNumbersIdTestRoute = ApiPhoneNumbersIdTestRouteImport.update({
+  id: '/$id/test',
+  path: '/$id/test',
+  getParentRoute: () => ApiPhoneNumbersRoute,
+} as any)
+const ApiPublicCallsIncomingRoute = ApiPublicCallsIncomingRouteImport.update({
+  id: '/api/public/calls/incoming',
+  path: '/api/public/calls/incoming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCallsStatusRoute = ApiPublicCallsStatusRouteImport.update({
+  id: '/api/public/calls/status',
+  path: '/api/public/calls/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCallsTranscriptRoute =
+  ApiPublicCallsTranscriptRouteImport.update({
+    id: '/api/public/calls/transcript',
+    path: '/api/public/calls/transcript',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCallsTurnRoute = ApiPublicCallsTurnRouteImport.update({
+  id: '/api/public/calls/turn',
+  path: '/api/public/calls/turn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
   '/leads': typeof LeadsRoute
   '/working-hours': typeof WorkingHoursRoute
+  '/api/ai-settings': typeof ApiAiSettingsRoute
+  '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
+  '/api/calls': typeof ApiCallsRouteWithChildren
+  '/api/dashboard-stats': typeof ApiDashboardStatsRoute
+  '/api/follow-ups': typeof ApiFollowUpsRouteWithChildren
+  '/api/holidays': typeof ApiHolidaysRouteWithChildren
+  '/api/leads': typeof ApiLeadsRouteWithChildren
+  '/api/phone-numbers': typeof ApiPhoneNumbersRouteWithChildren
+  '/api/provider-status': typeof ApiProviderStatusRoute
+  '/api/working-hours': typeof ApiWorkingHoursRoute
+  '/api/calls/$id': typeof ApiCallsIdRoute
+  '/api/follow-ups/$id': typeof ApiFollowUpsIdRoute
+  '/api/holidays/$id': typeof ApiHolidaysIdRoute
+  '/api/leads/$id': typeof ApiLeadsIdRoute
+  '/api/phone-numbers/$id/test': typeof ApiPhoneNumbersIdTestRoute
+  '/api/public/calls/incoming': typeof ApiPublicCallsIncomingRoute
+  '/api/public/calls/status': typeof ApiPublicCallsStatusRoute
+  '/api/public/calls/transcript': typeof ApiPublicCallsTranscriptRoute
+  '/api/public/calls/turn': typeof ApiPublicCallsTurnRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
   '/leads': typeof LeadsRoute
   '/working-hours': typeof WorkingHoursRoute
+  '/api/ai-settings': typeof ApiAiSettingsRoute
+  '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
+  '/api/calls': typeof ApiCallsRouteWithChildren
+  '/api/dashboard-stats': typeof ApiDashboardStatsRoute
+  '/api/follow-ups': typeof ApiFollowUpsRouteWithChildren
+  '/api/holidays': typeof ApiHolidaysRouteWithChildren
+  '/api/leads': typeof ApiLeadsRouteWithChildren
+  '/api/phone-numbers': typeof ApiPhoneNumbersRouteWithChildren
+  '/api/provider-status': typeof ApiProviderStatusRoute
+  '/api/working-hours': typeof ApiWorkingHoursRoute
+  '/api/calls/$id': typeof ApiCallsIdRoute
+  '/api/follow-ups/$id': typeof ApiFollowUpsIdRoute
+  '/api/holidays/$id': typeof ApiHolidaysIdRoute
+  '/api/leads/$id': typeof ApiLeadsIdRoute
+  '/api/phone-numbers/$id/test': typeof ApiPhoneNumbersIdTestRoute
+  '/api/public/calls/incoming': typeof ApiPublicCallsIncomingRoute
+  '/api/public/calls/status': typeof ApiPublicCallsStatusRoute
+  '/api/public/calls/transcript': typeof ApiPublicCallsTranscriptRoute
+  '/api/public/calls/turn': typeof ApiPublicCallsTurnRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
   '/leads': typeof LeadsRoute
   '/working-hours': typeof WorkingHoursRoute
+  '/api/ai-settings': typeof ApiAiSettingsRoute
+  '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
+  '/api/calls': typeof ApiCallsRouteWithChildren
+  '/api/dashboard-stats': typeof ApiDashboardStatsRoute
+  '/api/follow-ups': typeof ApiFollowUpsRouteWithChildren
+  '/api/holidays': typeof ApiHolidaysRouteWithChildren
+  '/api/leads': typeof ApiLeadsRouteWithChildren
+  '/api/phone-numbers': typeof ApiPhoneNumbersRouteWithChildren
+  '/api/provider-status': typeof ApiProviderStatusRoute
+  '/api/working-hours': typeof ApiWorkingHoursRoute
+  '/api/calls/$id': typeof ApiCallsIdRoute
+  '/api/follow-ups/$id': typeof ApiFollowUpsIdRoute
+  '/api/holidays/$id': typeof ApiHolidaysIdRoute
+  '/api/leads/$id': typeof ApiLeadsIdRoute
+  '/api/phone-numbers/$id/test': typeof ApiPhoneNumbersIdTestRoute
+  '/api/public/calls/incoming': typeof ApiPublicCallsIncomingRoute
+  '/api/public/calls/status': typeof ApiPublicCallsStatusRoute
+  '/api/public/calls/transcript': typeof ApiPublicCallsTranscriptRoute
+  '/api/public/calls/turn': typeof ApiPublicCallsTurnRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,42 +277,117 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
     | '/leads'
     | '/working-hours'
+    | '/api/ai-settings'
+    | '/api/business-knowledge'
+    | '/api/calls'
+    | '/api/dashboard-stats'
+    | '/api/follow-ups'
+    | '/api/holidays'
+    | '/api/leads'
+    | '/api/phone-numbers'
+    | '/api/provider-status'
+    | '/api/working-hours'
+    | '/api/calls/$id'
+    | '/api/follow-ups/$id'
+    | '/api/holidays/$id'
+    | '/api/leads/$id'
+    | '/api/phone-numbers/$id/test'
+    | '/api/public/calls/incoming'
+    | '/api/public/calls/status'
+    | '/api/public/calls/transcript'
+    | '/api/public/calls/turn'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
     | '/leads'
     | '/working-hours'
+    | '/api/ai-settings'
+    | '/api/business-knowledge'
+    | '/api/calls'
+    | '/api/dashboard-stats'
+    | '/api/follow-ups'
+    | '/api/holidays'
+    | '/api/leads'
+    | '/api/phone-numbers'
+    | '/api/provider-status'
+    | '/api/working-hours'
+    | '/api/calls/$id'
+    | '/api/follow-ups/$id'
+    | '/api/holidays/$id'
+    | '/api/leads/$id'
+    | '/api/phone-numbers/$id/test'
+    | '/api/public/calls/incoming'
+    | '/api/public/calls/status'
+    | '/api/public/calls/transcript'
+    | '/api/public/calls/turn'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
     | '/leads'
     | '/working-hours'
+    | '/api/ai-settings'
+    | '/api/business-knowledge'
+    | '/api/calls'
+    | '/api/dashboard-stats'
+    | '/api/follow-ups'
+    | '/api/holidays'
+    | '/api/leads'
+    | '/api/phone-numbers'
+    | '/api/provider-status'
+    | '/api/working-hours'
+    | '/api/calls/$id'
+    | '/api/follow-ups/$id'
+    | '/api/holidays/$id'
+    | '/api/leads/$id'
+    | '/api/phone-numbers/$id/test'
+    | '/api/public/calls/incoming'
+    | '/api/public/calls/status'
+    | '/api/public/calls/transcript'
+    | '/api/public/calls/turn'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AiSettingsRoute: typeof AiSettingsRoute
+  AuthRoute: typeof AuthRoute
   BusinessKnowledgeRoute: typeof BusinessKnowledgeRoute
   CallsRoute: typeof CallsRoute
   DashboardRoute: typeof DashboardRoute
   LeadsRoute: typeof LeadsRoute
   WorkingHoursRoute: typeof WorkingHoursRoute
+  ApiAiSettingsRoute: typeof ApiAiSettingsRoute
+  ApiBusinessKnowledgeRoute: typeof ApiBusinessKnowledgeRoute
+  ApiCallsRoute: typeof ApiCallsRouteWithChildren
+  ApiDashboardStatsRoute: typeof ApiDashboardStatsRoute
+  ApiFollowUpsRoute: typeof ApiFollowUpsRouteWithChildren
+  ApiHolidaysRoute: typeof ApiHolidaysRouteWithChildren
+  ApiLeadsRoute: typeof ApiLeadsRouteWithChildren
+  ApiPhoneNumbersRoute: typeof ApiPhoneNumbersRouteWithChildren
+  ApiProviderStatusRoute: typeof ApiProviderStatusRoute
+  ApiWorkingHoursRoute: typeof ApiWorkingHoursRoute
+  ApiPublicCallsIncomingRoute: typeof ApiPublicCallsIncomingRoute
+  ApiPublicCallsStatusRoute: typeof ApiPublicCallsStatusRoute
+  ApiPublicCallsTranscriptRoute: typeof ApiPublicCallsTranscriptRoute
+  ApiPublicCallsTurnRoute: typeof ApiPublicCallsTurnRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -155,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-settings'
       fullPath: '/ai-settings'
       preLoaderRoute: typeof AiSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-knowledge': {
@@ -192,18 +455,226 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkingHoursRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ai-settings': {
+      id: '/api/ai-settings'
+      path: '/api/ai-settings'
+      fullPath: '/api/ai-settings'
+      preLoaderRoute: typeof ApiAiSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/business-knowledge': {
+      id: '/api/business-knowledge'
+      path: '/api/business-knowledge'
+      fullPath: '/api/business-knowledge'
+      preLoaderRoute: typeof ApiBusinessKnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/calls': {
+      id: '/api/calls'
+      path: '/api/calls'
+      fullPath: '/api/calls'
+      preLoaderRoute: typeof ApiCallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dashboard-stats': {
+      id: '/api/dashboard-stats'
+      path: '/api/dashboard-stats'
+      fullPath: '/api/dashboard-stats'
+      preLoaderRoute: typeof ApiDashboardStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/follow-ups': {
+      id: '/api/follow-ups'
+      path: '/api/follow-ups'
+      fullPath: '/api/follow-ups'
+      preLoaderRoute: typeof ApiFollowUpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/holidays': {
+      id: '/api/holidays'
+      path: '/api/holidays'
+      fullPath: '/api/holidays'
+      preLoaderRoute: typeof ApiHolidaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/leads': {
+      id: '/api/leads'
+      path: '/api/leads'
+      fullPath: '/api/leads'
+      preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/phone-numbers': {
+      id: '/api/phone-numbers'
+      path: '/api/phone-numbers'
+      fullPath: '/api/phone-numbers'
+      preLoaderRoute: typeof ApiPhoneNumbersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/provider-status': {
+      id: '/api/provider-status'
+      path: '/api/provider-status'
+      fullPath: '/api/provider-status'
+      preLoaderRoute: typeof ApiProviderStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/working-hours': {
+      id: '/api/working-hours'
+      path: '/api/working-hours'
+      fullPath: '/api/working-hours'
+      preLoaderRoute: typeof ApiWorkingHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/calls/$id': {
+      id: '/api/calls/$id'
+      path: '/$id'
+      fullPath: '/api/calls/$id'
+      preLoaderRoute: typeof ApiCallsIdRouteImport
+      parentRoute: typeof ApiCallsRoute
+    }
+    '/api/follow-ups/$id': {
+      id: '/api/follow-ups/$id'
+      path: '/$id'
+      fullPath: '/api/follow-ups/$id'
+      preLoaderRoute: typeof ApiFollowUpsIdRouteImport
+      parentRoute: typeof ApiFollowUpsRoute
+    }
+    '/api/holidays/$id': {
+      id: '/api/holidays/$id'
+      path: '/$id'
+      fullPath: '/api/holidays/$id'
+      preLoaderRoute: typeof ApiHolidaysIdRouteImport
+      parentRoute: typeof ApiHolidaysRoute
+    }
+    '/api/leads/$id': {
+      id: '/api/leads/$id'
+      path: '/$id'
+      fullPath: '/api/leads/$id'
+      preLoaderRoute: typeof ApiLeadsIdRouteImport
+      parentRoute: typeof ApiLeadsRoute
+    }
+    '/api/phone-numbers/$id/test': {
+      id: '/api/phone-numbers/$id/test'
+      path: '/$id/test'
+      fullPath: '/api/phone-numbers/$id/test'
+      preLoaderRoute: typeof ApiPhoneNumbersIdTestRouteImport
+      parentRoute: typeof ApiPhoneNumbersRoute
+    }
+    '/api/public/calls/incoming': {
+      id: '/api/public/calls/incoming'
+      path: '/api/public/calls/incoming'
+      fullPath: '/api/public/calls/incoming'
+      preLoaderRoute: typeof ApiPublicCallsIncomingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calls/status': {
+      id: '/api/public/calls/status'
+      path: '/api/public/calls/status'
+      fullPath: '/api/public/calls/status'
+      preLoaderRoute: typeof ApiPublicCallsStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calls/transcript': {
+      id: '/api/public/calls/transcript'
+      path: '/api/public/calls/transcript'
+      fullPath: '/api/public/calls/transcript'
+      preLoaderRoute: typeof ApiPublicCallsTranscriptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calls/turn': {
+      id: '/api/public/calls/turn'
+      path: '/api/public/calls/turn'
+      fullPath: '/api/public/calls/turn'
+      preLoaderRoute: typeof ApiPublicCallsTurnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface ApiCallsRouteChildren {
+  ApiCallsIdRoute: typeof ApiCallsIdRoute
+}
+
+const ApiCallsRouteChildren: ApiCallsRouteChildren = {
+  ApiCallsIdRoute: ApiCallsIdRoute,
+}
+
+const ApiCallsRouteWithChildren = ApiCallsRoute._addFileChildren(
+  ApiCallsRouteChildren,
+)
+
+interface ApiFollowUpsRouteChildren {
+  ApiFollowUpsIdRoute: typeof ApiFollowUpsIdRoute
+}
+
+const ApiFollowUpsRouteChildren: ApiFollowUpsRouteChildren = {
+  ApiFollowUpsIdRoute: ApiFollowUpsIdRoute,
+}
+
+const ApiFollowUpsRouteWithChildren = ApiFollowUpsRoute._addFileChildren(
+  ApiFollowUpsRouteChildren,
+)
+
+interface ApiHolidaysRouteChildren {
+  ApiHolidaysIdRoute: typeof ApiHolidaysIdRoute
+}
+
+const ApiHolidaysRouteChildren: ApiHolidaysRouteChildren = {
+  ApiHolidaysIdRoute: ApiHolidaysIdRoute,
+}
+
+const ApiHolidaysRouteWithChildren = ApiHolidaysRoute._addFileChildren(
+  ApiHolidaysRouteChildren,
+)
+
+interface ApiLeadsRouteChildren {
+  ApiLeadsIdRoute: typeof ApiLeadsIdRoute
+}
+
+const ApiLeadsRouteChildren: ApiLeadsRouteChildren = {
+  ApiLeadsIdRoute: ApiLeadsIdRoute,
+}
+
+const ApiLeadsRouteWithChildren = ApiLeadsRoute._addFileChildren(
+  ApiLeadsRouteChildren,
+)
+
+interface ApiPhoneNumbersRouteChildren {
+  ApiPhoneNumbersIdTestRoute: typeof ApiPhoneNumbersIdTestRoute
+}
+
+const ApiPhoneNumbersRouteChildren: ApiPhoneNumbersRouteChildren = {
+  ApiPhoneNumbersIdTestRoute: ApiPhoneNumbersIdTestRoute,
+}
+
+const ApiPhoneNumbersRouteWithChildren = ApiPhoneNumbersRoute._addFileChildren(
+  ApiPhoneNumbersRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AiSettingsRoute: AiSettingsRoute,
+  AuthRoute: AuthRoute,
   BusinessKnowledgeRoute: BusinessKnowledgeRoute,
   CallsRoute: CallsRoute,
   DashboardRoute: DashboardRoute,
   LeadsRoute: LeadsRoute,
   WorkingHoursRoute: WorkingHoursRoute,
+  ApiAiSettingsRoute: ApiAiSettingsRoute,
+  ApiBusinessKnowledgeRoute: ApiBusinessKnowledgeRoute,
+  ApiCallsRoute: ApiCallsRouteWithChildren,
+  ApiDashboardStatsRoute: ApiDashboardStatsRoute,
+  ApiFollowUpsRoute: ApiFollowUpsRouteWithChildren,
+  ApiHolidaysRoute: ApiHolidaysRouteWithChildren,
+  ApiLeadsRoute: ApiLeadsRouteWithChildren,
+  ApiPhoneNumbersRoute: ApiPhoneNumbersRouteWithChildren,
+  ApiProviderStatusRoute: ApiProviderStatusRoute,
+  ApiWorkingHoursRoute: ApiWorkingHoursRoute,
+  ApiPublicCallsIncomingRoute: ApiPublicCallsIncomingRoute,
+  ApiPublicCallsStatusRoute: ApiPublicCallsStatusRoute,
+  ApiPublicCallsTranscriptRoute: ApiPublicCallsTranscriptRoute,
+  ApiPublicCallsTurnRoute: ApiPublicCallsTurnRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
