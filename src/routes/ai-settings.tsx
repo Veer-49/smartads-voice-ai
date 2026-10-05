@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AdminLayout } from "@/components/admin-layout";
@@ -25,7 +26,7 @@ function AISettings() {
   const { data: settings, isLoading } = useQuery({
     queryKey: ["ai-settings"],
     queryFn: async () => {
-      const response = await fetch("/api/ai-settings");
+      const response = await apiFetch("/api/ai-settings");
       if (!response.ok) throw new Error("Failed to fetch AI settings");
       return response.json();
     },
@@ -33,7 +34,7 @@ function AISettings() {
 
   const updateSettingsMutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await fetch("/api/ai-settings", {
+      const response = await apiFetch("/api/ai-settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

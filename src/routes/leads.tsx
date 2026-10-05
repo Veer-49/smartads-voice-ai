@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -39,7 +40,7 @@ function Leads() {
         ...(search && { search }),
         ...(status && { status }),
       });
-      const response = await fetch(`/api/leads?${params}`);
+      const response = await apiFetch(`/api/leads?${params}`);
       if (!response.ok) throw new Error("Failed to fetch leads");
       return response.json();
     },
@@ -47,7 +48,7 @@ function Leads() {
 
   const updateLeadMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: any }) => {
-      const response = await fetch(`/api/leads/${id}`, {
+      const response = await apiFetch(`/api/leads/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
