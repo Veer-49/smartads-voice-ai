@@ -18,8 +18,8 @@ export const Route = createFileRoute("/api/ai-settings")({
         return withAdmin(request, async (sb) => {
           const body = clean((await readJson(request)) as Record<string, unknown>);
           const current = unwrap(await sb.from("ai_settings").select("id").limit(1).maybeSingle());
-          if (current) return unwrap(await sb.from("ai_settings").update(body).eq("id", current.id).select().single());
-          return unwrap(await sb.from("ai_settings").insert(body).select().single());
+          if (current) return unwrap(await sb.from("ai_settings").update(body as never).eq("id", current.id).select().single());
+          return unwrap(await sb.from("ai_settings").insert(body as never).select().single());
         });
       },
     },

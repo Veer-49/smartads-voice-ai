@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/holidays/$id")({
         void readJson; void clean; void unwrap; void safeSearch;
         return withAdmin(request, async (sb) => {
           const body = clean((await readJson(request)) as Record<string, unknown>);
-          return unwrap(await sb.from("holidays").update(body).eq("id", params.id).select().single());
+          return unwrap(await sb.from("holidays").update(body as never).eq("id", params.id).select().single());
         });
       },
       DELETE: async ({ request, params }) => {

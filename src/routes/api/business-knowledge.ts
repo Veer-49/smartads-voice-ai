@@ -18,8 +18,8 @@ export const Route = createFileRoute("/api/business-knowledge")({
         return withAdmin(request, async (sb) => {
           const body = clean((await readJson(request)) as Record<string, unknown>);
           const current = unwrap(await sb.from("business_information").select("id").limit(1).maybeSingle());
-          if (current) return unwrap(await sb.from("business_information").update(body).eq("id", current.id).select().single());
-          return unwrap(await sb.from("business_information").insert(body).select().single());
+          if (current) return unwrap(await sb.from("business_information").update(body as never).eq("id", current.id).select().single());
+          return unwrap(await sb.from("business_information").insert(body as never).select().single());
         });
       },
     },

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiSettingsRouteImport } from './routes/ai-settings'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BusinessKnowledgeRouteImport } from './routes/business-knowledge'
 import { Route as CallsRouteImport } from './routes/calls'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -50,6 +51,11 @@ const AdminRoute = AdminRouteImport.update({
 const AiSettingsRoute = AiSettingsRouteImport.update({
   id: '/ai-settings',
   path: '/ai-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessKnowledgeRoute = BusinessKnowledgeRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/ai-settings': typeof AiSettingsRoute
+  '/auth': typeof AuthRoute
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/ai-settings'
+    | '/auth'
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
@@ -356,6 +368,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AiSettingsRoute: typeof AiSettingsRoute
+  AuthRoute: typeof AuthRoute
   BusinessKnowledgeRoute: typeof BusinessKnowledgeRoute
   CallsRoute: typeof CallsRoute
   DashboardRoute: typeof DashboardRoute
@@ -398,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-settings'
       fullPath: '/ai-settings'
       preLoaderRoute: typeof AiSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-knowledge': {
@@ -635,6 +655,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AiSettingsRoute: AiSettingsRoute,
+  AuthRoute: AuthRoute,
   BusinessKnowledgeRoute: BusinessKnowledgeRoute,
   CallsRoute: CallsRoute,
   DashboardRoute: DashboardRoute,

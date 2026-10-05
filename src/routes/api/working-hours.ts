@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/working-hours")({
             if (!Number.isInteger(day) || day < 0 || day > 6) return Response.json({ error: "Invalid day_of_week" }, { status: 400 });
             for (const t of ["open_time", "close_time"]) if (r[t] !== undefined && !time.test(String(r[t]))) return Response.json({ error: `Invalid ${t}` }, { status: 400 });
             if (r["open_time"] && r["close_time"] && String(r["open_time"]) >= String(r["close_time"])) return Response.json({ error: "Opening time must be before closing time" }, { status: 400 });
-            out.push(unwrap(await sb.from("working_hours").update(r).eq("day_of_week", day).select().single()));
+            out.push(unwrap(await sb.from("working_hours").update(r as never).eq("day_of_week", day).select().single()));
           }
           return Array.isArray(raw) ? out : out[0];
         });
