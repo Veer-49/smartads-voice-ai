@@ -28,25 +28,42 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    console.log("Submit function called", { mode, email });
+    setError("");
     if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
-      toast.error("Enter a valid email and a password of at least 8 characters");
+      const msg = "Enter a valid email and a password of at least 8 characters";
+      toast.error(msg);
+      setError(msg);
       return;
     }
     setBusy(true);
-    const { error } =
-      mode === "signin"
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/dashboard" } });
-    setBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
+    console.log("Calling Supabase auth...");
+    try {
+      const result =
+        mode === "signin"
+          ? await supabase.auth.signInWithPassword({ email, password })
+          : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/dashboard" } });
+      console.log("Supabase response", result);
+      setBusy(false);
+      if (result.error) {
+        console.error("Supabase error:", result.error);
+        toast.error(result.error.message);
+        setError(result.error.message);
+        return;
+      }
+      if (mode === "signup") toast.success("Account created. Check your email to confirm, then sign in.");
+      else navigate({ to: "/dashboard" });
+    } catch (err) {
+      console.error("Auth error:", err);
+      setBusy(false);
+      const msg = "An unexpected error occurred. Check console for details.";
+      toast.error(msg);
+      setError(msg);
     }
-    if (mode === "signup") toast.success("Account created. Check your email to confirm, then sign in.");
-    else navigate({ to: "/dashboard" });
   }
 
   return (
@@ -59,6 +76,11 @@ function AuthPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={submit} className="space-y-4">
+            {error && (
+              <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
+                {error}
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
