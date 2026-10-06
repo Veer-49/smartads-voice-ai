@@ -16,7 +16,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BusinessKnowledgeRouteImport } from './routes/business-knowledge'
 import { Route as CallsRouteImport } from './routes/calls'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FollowUpsRouteImport } from './routes/follow-ups'
 import { Route as LeadsRouteImport } from './routes/leads'
+import { Route as PhoneNumbersRouteImport } from './routes/phone-numbers'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as WorkingHoursRouteImport } from './routes/working-hours'
 import { Route as ApiAiSettingsRouteImport } from './routes/api/ai-settings'
 import { Route as ApiBusinessKnowledgeRouteImport } from './routes/api/business-knowledge'
@@ -73,9 +76,24 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FollowUpsRoute = FollowUpsRouteImport.update({
+  id: '/follow-ups',
+  path: '/follow-ups',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadsRoute = LeadsRouteImport.update({
   id: '/leads',
   path: '/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhoneNumbersRoute = PhoneNumbersRouteImport.update({
+  id: '/phone-numbers',
+  path: '/phone-numbers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkingHoursRoute = WorkingHoursRouteImport.update({
@@ -188,7 +206,10 @@ export interface FileRoutesByFullPath {
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
   '/leads': typeof LeadsRoute
+  '/phone-numbers': typeof PhoneNumbersRoute
+  '/settings': typeof SettingsRoute
   '/working-hours': typeof WorkingHoursRoute
   '/api/ai-settings': typeof ApiAiSettingsRoute
   '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
@@ -218,7 +239,10 @@ export interface FileRoutesByTo {
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
   '/leads': typeof LeadsRoute
+  '/phone-numbers': typeof PhoneNumbersRoute
+  '/settings': typeof SettingsRoute
   '/working-hours': typeof WorkingHoursRoute
   '/api/ai-settings': typeof ApiAiSettingsRoute
   '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
@@ -249,7 +273,10 @@ export interface FileRoutesById {
   '/business-knowledge': typeof BusinessKnowledgeRoute
   '/calls': typeof CallsRoute
   '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
   '/leads': typeof LeadsRoute
+  '/phone-numbers': typeof PhoneNumbersRoute
+  '/settings': typeof SettingsRoute
   '/working-hours': typeof WorkingHoursRoute
   '/api/ai-settings': typeof ApiAiSettingsRoute
   '/api/business-knowledge': typeof ApiBusinessKnowledgeRoute
@@ -281,7 +308,10 @@ export interface FileRouteTypes {
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
+    | '/follow-ups'
     | '/leads'
+    | '/phone-numbers'
+    | '/settings'
     | '/working-hours'
     | '/api/ai-settings'
     | '/api/business-knowledge'
@@ -311,7 +341,10 @@ export interface FileRouteTypes {
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
+    | '/follow-ups'
     | '/leads'
+    | '/phone-numbers'
+    | '/settings'
     | '/working-hours'
     | '/api/ai-settings'
     | '/api/business-knowledge'
@@ -341,7 +374,10 @@ export interface FileRouteTypes {
     | '/business-knowledge'
     | '/calls'
     | '/dashboard'
+    | '/follow-ups'
     | '/leads'
+    | '/phone-numbers'
+    | '/settings'
     | '/working-hours'
     | '/api/ai-settings'
     | '/api/business-knowledge'
@@ -372,7 +408,10 @@ export interface RootRouteChildren {
   BusinessKnowledgeRoute: typeof BusinessKnowledgeRoute
   CallsRoute: typeof CallsRoute
   DashboardRoute: typeof DashboardRoute
+  FollowUpsRoute: typeof FollowUpsRoute
   LeadsRoute: typeof LeadsRoute
+  PhoneNumbersRoute: typeof PhoneNumbersRoute
+  SettingsRoute: typeof SettingsRoute
   WorkingHoursRoute: typeof WorkingHoursRoute
   ApiAiSettingsRoute: typeof ApiAiSettingsRoute
   ApiBusinessKnowledgeRoute: typeof ApiBusinessKnowledgeRoute
@@ -441,11 +480,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/follow-ups': {
+      id: '/follow-ups'
+      path: '/follow-ups'
+      fullPath: '/follow-ups'
+      preLoaderRoute: typeof FollowUpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leads': {
       id: '/leads'
       path: '/leads'
       fullPath: '/leads'
       preLoaderRoute: typeof LeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/phone-numbers': {
+      id: '/phone-numbers'
+      path: '/phone-numbers'
+      fullPath: '/phone-numbers'
+      preLoaderRoute: typeof PhoneNumbersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/working-hours': {
@@ -659,7 +719,10 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessKnowledgeRoute: BusinessKnowledgeRoute,
   CallsRoute: CallsRoute,
   DashboardRoute: DashboardRoute,
+  FollowUpsRoute: FollowUpsRoute,
   LeadsRoute: LeadsRoute,
+  PhoneNumbersRoute: PhoneNumbersRoute,
+  SettingsRoute: SettingsRoute,
   WorkingHoursRoute: WorkingHoursRoute,
   ApiAiSettingsRoute: ApiAiSettingsRoute,
   ApiBusinessKnowledgeRoute: ApiBusinessKnowledgeRoute,
