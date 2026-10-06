@@ -24,47 +24,63 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    console.log("Submit function called", { mode, email });
-    setError("");
-    if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
-      const msg = "Enter a valid email and a password of at least 8 characters";
-      toast.error(msg);
-      setError(msg);
+    setError(null);
+    if (!email.trim() || !password) {
+      setError("Enter your admin ID and password.");
       return;
     }
     setBusy(true);
-    console.log("Calling Supabase auth...");
-    try {
-      const result =
-        mode === "signin"
-          ? await supabase.auth.signInWithPassword({ email, password })
-          : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/dashboard" } });
-      console.log("Supabase response", result);
-      setBusy(false);
-      if (result.error) {
-        console.error("Supabase error:", result.error);
-        toast.error(result.error.message);
-        setError(result.error.message);
-        return;
-      }
-      if (mode === "signup") toast.success("Account created. Check your email to confirm, then sign in.");
-      else navigate({ to: "/dashboard" });
-    } catch (err) {
-      console.error("Auth error:", err);
-      setBusy(false);
-      const msg = "An unexpected error occurred. Check console for details.";
-      toast.error(msg);
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setBusy(false);
+    if (error) {
+      const msg = error.message === "Invalid login credentials" ? "Incorrect admin ID or password." : error.message;
       setError(msg);
+      toast.error(msg);
+      return;
     }
+    toast.success("Signed in");
+    navigate({ to: "/dashboard" });
   }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-sm">
+        <CardHeader className="items-center text-center">
+          <Bot className="h-8 w-8 text-primary" />
+          <CardTitle>SmartAds AI Voice</CardTitle>
+          <p className="text-sm text-muted-foreground">Secure administrator sign in</p>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={submit} className="space-y-4">
+            {error && (
+              <div role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                {error}
+              </div>
+            )}
+            <div className="space-y-2">
+              <Label htmlFor="email">Admin ID</Label>
+              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+            </div>
+            <Button type="submit" className="w-full" disabled={busy}>
+              {busy ? "Please wait…" : "Sign in"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
